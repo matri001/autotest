@@ -6,7 +6,9 @@ import org.testng.Assert;
 
 
 public class VerifyHelper {
+
     private WebDriver driver;
+
     public VerifyHelper(WebDriver driver) {
         this.driver = driver;
     }

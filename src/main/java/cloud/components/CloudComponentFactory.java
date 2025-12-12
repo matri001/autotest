@@ -5,50 +5,88 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.edge.EdgeOptions;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class CloudComponentFactory {
-    private static WebDriver driver;
+    private WebDriver driver;
+
     public CloudHeader cloudHeader;
     public CloudTextField tfd;
     public VerifyHelper verify;
-    public CloudBtn CloudBtn;
+    public CloudButton CloudButton;
 
     public CloudComponentFactory() {
-        WebDriverManager.chromedriver().setup();
+        initDriver("chrome");    // default chrome
+        initComponents();
+    }
 
-        // === Chrome Options ===
+    public CloudComponentFactory(String browser) {
+        initDriver(browser);
+        initComponents();
+    }
+
+    private void initDriver(String browser) {
+        switch (browser.toLowerCase()) {
+            case "chrome":
+                WebDriverManager.chromedriver().setup();
+                driver = new ChromeDriver(getChromeOptions());
+                break;
+
+            case "edge":
+                WebDriverManager.edgedriver().setup();
+                driver = new EdgeDriver(getEdgeOptions());
+                break;
+
+            case "firefox":
+                WebDriverManager.firefoxdriver().setup();
+                driver = new FirefoxDriver(getFirefoxOptions());
+                break;
+
+            default:
+                throw new RuntimeException("Browser không hỗ trợ: " + browser);
+        }
+
+        driver.manage().window().maximize();
+    }
+
+    // ====== Init components ======
+    private void initComponents() {
+        this.cloudHeader = new CloudHeader(driver);
+        this.tfd = new CloudTextField(driver);
+        this.verify = new VerifyHelper(driver);
+        this.CloudButton = new CloudButton(driver);
+    }
+
+    // ====== OPTIONS ======
+    private ChromeOptions getChromeOptions() {
         ChromeOptions options = new ChromeOptions();
-
-        // Disable password manager
         Map<String, Object> prefs = new HashMap<>();
         prefs.put("credentials_enable_service", false);
         prefs.put("profile.password_manager_enabled", false);
-
-        // Disable notification popup
         prefs.put("profile.default_content_setting_values.notifications", 2);
-
         options.setExperimentalOption("prefs", prefs);
-
-        // Incognito Mode
         options.addArguments("--incognito");
-
-        // Disable extensions + infobars
-        options.addArguments("--disable-infobars");
         options.addArguments("--disable-extensions");
+        options.addArguments("--disable-infobars");
+        return options;
+    }
 
-        // Tạo driver
-        driver = new ChromeDriver(options);
-        driver.manage().window().maximize();
+    private EdgeOptions getEdgeOptions() {
+        EdgeOptions options = new EdgeOptions();
+        options.addArguments("--inprivate");
+        return options;
+    }
 
-        // ===== Init Components =====
-        cloudHeader = new CloudHeader(driver);
-        tfd = new CloudTextField(driver);
-        verify = new VerifyHelper(driver);
-        CloudBtn = new CloudBtn(driver);
-
+    private FirefoxOptions getFirefoxOptions() {
+        FirefoxOptions options = new FirefoxOptions();
+        options.addPreference("dom.webnotifications.enabled", false);
+        return options;
     }
 
     public WebDriver getDriver() {

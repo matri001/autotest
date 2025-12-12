@@ -5,10 +5,10 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-public class CloudBtn {
+public class CloudButton {
     private WebDriver driver;
 
-    public CloudBtn(WebDriver driver) {
+    public CloudButton(WebDriver driver) {
         this.driver = driver;
     }
 

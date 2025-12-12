@@ -27,7 +27,6 @@ public abstract class ACloudScript {
     private static final ThreadLocal<WebDriver> threadDriver = new ThreadLocal<>();
 
     protected CloudComponentFactory componentFactory;
-    protected PageLogin pageLogin;
 
     public WebDriver getDriver() {
         return threadDriver.get();
@@ -40,13 +39,11 @@ public abstract class ACloudScript {
 
         logger.info("=== 🟢 Initialize Test: {} ===", method.getName());
 
-        componentFactory = new CloudComponentFactory();
+        componentFactory = new CloudComponentFactory("firefox");
         WebDriver driver = componentFactory.getDriver();
 
         threadDriver.set(driver);
         context.setAttribute("WebDriver", driver);
-
-        pageLogin = PageManager.getPage(PageManager.Page.LOGIN, componentFactory);
     }
 
     @AfterMethod(alwaysRun = true)

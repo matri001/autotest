@@ -60,7 +60,7 @@ public class PageManageClients {
     }
 
     public void OpenManageClient() throws InterruptedException {
-        factory.CloudBtn.ClickCategory("Manage Clients");
+        factory.CloudButton.ClickCategory("Manage Clients");
         //Assert.assertTrue(helper.verifyUrl(url, true), "URL is not correct");
         Assert.assertTrue(factory.verify.VerifyElementText(HeaderPage, expectedTitle), "Not in Manage Clients page ");
     }

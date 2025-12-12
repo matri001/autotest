@@ -4,7 +4,6 @@
 <suite name="Cloud Automation Suite" verbose="1" parallel="none">
 
     <listeners>
-        <!-- CHỈ GIỮ 1 LISTENER CỦA BẠN -->
         <listener class-name="cloud.utils.listeners.AllureListener"/>
     </listeners>
 
